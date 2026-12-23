@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saltmarket, 2080</title>
+<meta name="claude:search" content="An illustrated future concept: Saltmarket, a fictional harbour city in 2080 that keeps time by the tide. Drag through one day to watch the street flood and dry while homes float up and down. Includes a tidal power chart, how the city works, its problems and a timeline from today. Teal, silt pink and buoy red. Speculative design, worldbuilding, solarpunk city.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2429);--ink:light-dark(#10292d,#eaf3f1);--silt:light-dark(#f0d3c4,#4a3434);--sea:light-dark(#0d4a54,#07343c);--soft:light-dark(#4b6266,#a9c0c0);--red:light-dark(#d8351d,#ff7a62);--line:light-dark(#c9d5d5,#2c4b50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,b.n{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.sea{background:var(--sea);color:#fff}.silt{background:var(--silt)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.top{padding-block:clamp(24px,3vw,40px)}
+#scene{display:block;width:100%;height:clamp(330px,46vw,540px);background:#f7d9c4}
+#scene text{font:700 17px "Atkinson Hyperlegible",Verdana,sans-serif;fill:#10292d}
+.ctl{padding-block:18px 30px}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center;min-height:86px}
+.now b.n{font-size:44px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:4px 0;accent-color:#ff6a50;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:8px 16px;border:1.5px solid #8fb9bd;border-radius:6px;background:none;color:#fff;cursor:pointer}
+button:hover{background:#ffffff1f}button[aria-pressed=true]{background:#fff;color:#0d4a54;border-color:#fff}
+#play{background:#d8351d;border-color:#d8351d}
+:focus-visible{outline:3px solid #ff9d8a;outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:36px}
+.sys b.n{display:block;font-size:clamp(34px,4.6vw,52px);color:var(--red);margin-bottom:8px}
+.sys p,.steps p{margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,10px);height:250px;margin-top:36px}
+.bars div{flex:1;background:#7fc4c6;border-radius:3px 3px 0 0;position:relative}
+.bars .np{background:#ff6a50}
+.bars span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:700;white-space:nowrap;padding-bottom:4px}
+.ax{display:flex;justify-content:space-between;border-top:1.5px solid #8fb9bd;padding-top:8px}
+.note{font-size:15px;margin-top:18px;opacity:.86}
+.prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:32px}.prob p{margin-top:8px}
+.steps{list-style:none;margin:32px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:1.5px solid var(--line)}
+.steps b.n{font-size:28px;color:var(--red)}
+@media(max-width:760px){.two,.sys,.prob{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr);min-height:190px;align-content:start}}
+@media(max-width:560px){.bars .m span{display:none}}
+@media(prefers-reduced-motion:reduce){#play{display:none}}
+</style></head><body>
+<header class="sea band top"><div class="in two"><h1>Saltmarket, 2080: the city that keeps time by the tide</h1>
+<p>Twice a day the main street is a canal, and twice a day it is a market. After decades of raising walls, this harbour city of 60,000 let the sea back in and rebuilt its homes, power and working hours around it.</p></div></header>
+<main>
+<svg id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cross-section of Saltmarket's main street: stone quay on the left, floating homes and stalls in the street, a ferry in the deep channel"></svg>
+<section class="sea band ctl"><div class="in">
+<div class="now"><b class="n" id="clock"></b><p id="say"></p></div>
+<input type="range" id="time" min="0" max="1439" step="1" value="950" aria-label="Time of day">
+<div class="btns" id="btns"><button id="play">Play the day</button></div></div></section>
+
+<section class="band"><div class="in"><h2>Four things hold the city together</h2><div class="sys">
+<div><b class="n">5 m</b><h3>Homes rise and fall between piles</h3><p>Each house sits on a hollow concrete hull and slides up its mooring piles as the water comes in. At low water it settles on the street bed. Gangways are hinged, and pipes and cables run through flexible joints.</p></div>
+<div><b class="n">9 kWh</b><h3>The lagoon powers daily life</h3><p>A 12 km² walled lagoon fills and empties through turbines, giving each resident about 9 kWh a day on average. That covers homes, ferries and pumps. Heavy industry buys its power from elsewhere.</p></div>
+<div><b class="n">50 min</b><h3>The working day drifts</h3><p>High water arrives about 50 minutes later each day, and so do shifts, deliveries and school. People quote two times: clock time for the outside world, and hours after high water for each other.</p></div>
+<div><b class="n">3¾ hrs</b><h3>The street belongs to whoever is on it</h3><p>Between tides the bed is dry for just under four hours. No one can park, build or own there, because the sea clears it. Stalls are rafts that trade on foot at low water and by boat at high.</p></div>
+</div></div></section>
+
+<section class="sea band"><div class="in"><div class="two"><h2>Every two weeks the power runs short, so the city slows down</h2>
+<p>Tidal energy grows with the square of the tide's height. The weak neap tides yield about a quarter of what the strong spring tides do. Instead of building storage for the whole gap, Saltmarket made neap week quiet: workshops close, kitchens are shared and streetlights dim.</p></div>
+<div class="bars" id="bars" role="img" aria-label="Daily lagoon output across fifteen days, falling from about 960 to 230 megawatt hours and rising again"></div>
+<div class="ax"><span>Spring tide</span><span>Neap week</span><span>Spring tide</span></div>
+<p class="note">Lagoon output in megawatt hours a day. Modelled for this concept: tides ranging from 3.2 to 6.5 m, generating on both ebb and flood, at 35% overall efficiency.</p></div></section>
+
+<section class="silt band"><div class="in"><h2>It is not a paradise</h2><div class="prob">
+<div><h3>It is out of step</h3><p>Hospitals, banks and trading partners keep clock time. Anyone who works for both worlds has two calendars, and childcare rarely fits either.</p></div>
+<div><h3>Not everyone can move freely</h3><p>Gangways steepen as the water drops. For wheelchair users, low water once meant staying in, until quayside lifts became a legal duty in 2063.</p></div>
+<div><h3>The sea is still rising</h3><p>The piles were cut for the water levels expected in 2120. After that they must be extended or the city must leave. Residents vote on which every ten years.</p></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>How it gets there from here</h2><ol class="steps">
+<li><b class="n">Today</b><div><h3>The parts already exist</h3><p>France's La Rance tidal station has generated since 1966. Amsterdam has a neighbourhood of floating houses, and homes at Maasbommel in the Netherlands are built to rise with floods.</p></div></li>
+<li><b class="n">2038</b><div><h3>The wall fails, and the repair is voted down</h3><p>A storm floods the lower town. A higher wall would cost more than the homes behind it, so residents choose to move the wall inland and open the streets.</p></div></li>
+<li><b class="n">2046</b><div><h3>The first forty homes float</h3><p>Former tenants of the flooded streets get first claim. The land beneath passes to a public trust, so rising demand cannot price them out.</p></div></li>
+<li><b class="n">2057</b><div><h3>The lagoon starts generating</h3><p>Its wall doubles as a storm break. Oyster beds and saltmarsh are planted along it, and the mudflats outside are left alone for wading birds.</p></div></li>
+<li><b class="n">2080</b><div><h3>Tide hours become law</h3><p>After years of informal use, local contracts, schools and ferries may all be set in hours after high water. The bell at the quay is the official clock.</p></div></li>
+</ol><p class="note">Saltmarket and its history are fictional. The entries under "Today" are real.</p></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),HW=370,P=745;
+const H=t=>2.6+2.4*Math.cos(2*Math.PI*(t-HW)/P);
+const win=(x,y,w=16,h=24)=>`<rect class="w" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#2d5960"/>`;
+const stone=(x,w,h,c,r)=>`<path d="M${x} 302V${302-h}h${w}V302z" fill="${c}"/><path d="M${x+w*.68} 302V${302-h}H${x+w}V302z" fill="#5b2f35" opacity=".2"/><path d="M${x-6} ${302-h}L${x+w/2} ${302-h-34}L${x+w+6} ${302-h}z" fill="${r}"/>`+[0,1,2].map(i=>[0,1].map(j=>302-h+16+i*46<270?win(x+12+j*(w-40),302-h+16+i*46):'').join('')).join('');
+const home=(x,c,r)=>`<path d="M${x-8} 402h136l-8 23h-120z" fill="#6d7f80"/><path d="M${x} 402V312q0-10 10-10h100q10 0 10 10v90z" fill="${c}"/><path d="M${x+82} 402V302h28q10 0 10 10v90z" fill="#0d2f38" opacity=".16"/><path d="M${x-8} 306q68-50 136 0z" fill="${r}"/><path d="M${x+14} 290l38-13 5 9-36 13z" fill="#234f5c"/>${win(x+14,316,38,24)}${win(x+66,316,38,24)}${win(x+14,358,50,28)}<rect x="${x+80}" y="354" width="24" height="48" rx="2" fill="#7c3a34"/>`;
+const stall=(x,c)=>`<rect x="${x-6}" y="415" width="92" height="10" rx="4" fill="#8a5f4a"/><path d="M${x+4} 415V362M${x+76} 415V362" stroke="#6b4636" stroke-width="4"/><rect x="${x+2}" y="390" width="76" height="25" fill="#c98f6c"/><path d="M${x-6} 366q6-22 16-24h60q10 2 16 24z" fill="${c}"/>${[0,1,2,3].map(i=>`<circle cx="${x+14+i*17}" cy="386" r="7" fill="${['#f2b63c','#e8644a','#7aa05a','#f7e3cf'][i]}"/>`).join('')}`;
+const man=(x,c,s=1)=>`<g transform="translate(${x} 425) scale(${s})"><ellipse cx="4" cy="1" rx="14" ry="3" fill="#5b3a3a" opacity=".35"/><path d="M-4 0L-2-18M5 0L2-18" stroke="#2b3540" stroke-width="5" stroke-linecap="round"/><path d="M-7-16q-1-18 7-18t7 18z" fill="${c}"/><circle cy="-39" r="5.5" fill="#8b5a44"/></g>`;
+const pile=x=>`<rect x="${x}" y="196" width="9" height="236" fill="#5a4039"/><rect x="${x+6}" y="196" width="3" height="236" fill="#3e2b29"/><rect x="${x-1}" y="196" width="11" height="12" fill="#e8492f"/>`;
+const tag=(x,y,s)=>`<rect x="${x}" y="${y-19}" width="${s.length*8.6+20}" height="27" rx="4" fill="#fff" opacity=".93"/><text x="${x+9}" y="${y}">${s}</text>`;
+$('scene').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fcfd2"/><stop offset="1" stop-color="#fbdcc6"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b8d95"/><stop offset="1" stop-color="#0c4650"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dcb5a4"/><stop offset="1" stop-color="#c18f80"/></linearGradient></defs>
+<rect width="1200" height="560" fill="url(#sk)"/><circle id="sun" r="34" fill="#fff3d6"/>
+<path d="M0 262q160-62 330-22t330-18 300 14 240-22v120H0z" fill="#a9b9b9"/><path d="M0 284q240-44 480-10t720-14v60H0z" fill="#869fa1"/>
+<rect y="300" width="1200" height="260" fill="url(#fl)"/><rect id="far" y="300" width="1200" height="260" fill="#69adb0"/>
+<path d="M560 292H1200v18H560z" fill="#506a6d"/>${[640,760,880,1000,1120].map(x=>`<path d="M${x} 310v-42h34v42z" fill="#6d8688"/><path d="M${x+22} 310v-42h12v42z" fill="#48605f"/><path d="M${x+7} 310v-16a7 7 0 0 1 14 0v16z" fill="#244b52"/>`).join('')}
+<path d="M0 425H800q60 4 100 60t90 50h210v25H0z" fill="#a6756a"/><path d="M0 425H800q60 4 100 60l-12 4q-40-46-90-50H0z" fill="#c4968a"/>
+${[262,412,424,574,726].map(pile).join('')}
+<path id="gang" stroke="#6b4636" stroke-width="7" stroke-linecap="round"/>
+<g id="ppl">${man(592,'#e8492f')+man(712,'#f2c14e',.9)+man(742,'#2d6f78')+man(770,'#f7e9dc',.7)+man(414,'#2d6f78',.8)}</g>
+<g id="up">${home(282,'#f4e6d6','#d9553c')+home(442,'#e9b44c','#2d6470')+stall(622,'#e8492f')+`<path d="M402 398h40" stroke="#6b4636" stroke-width="6"/>`}</g>
+<g id="boat"><path d="M-44-14H46q-6 20-22 20H-26q-14 0-18-20z" fill="#e8492f"/><path d="M-40-6H42l-4 6H-36z" fill="#a92a17"/><path d="M0-14V-74" stroke="#5a4039" stroke-width="4"/><path d="M5-72q34 22 32 50H5z" fill="#fff4e6"/></g>
+<g id="ferry"><path d="M920 420h226l-24 42H944z" fill="#17424c"/><path d="M920 420h226l-6 10H926z" fill="#e8492f"/><path d="M950 420v-44h160l14 44z" fill="#fdf3e6"/><path d="M985 376v-26h76l12 26z" fill="#e4d3c2"/>${[962,994,1026,1058].map(x=>win(x,386,24,18)).join('')}${win(1000,356,46,13)}</g>
+<g id="sea"><path d="M230 0H1200V420H230z" fill="url(#wt)" opacity=".74"/><path d="M230 2H1200" stroke="#d8f1ee" stroke-width="4"/>${[300,470,640,790,930,1080].map((x,i)=>`<path d="M${x} ${20+i%3*13}h${50-i%2*18}" stroke="#a8dcd9" stroke-width="3" opacity=".6" stroke-linecap="round"/>`).join('')}</g>
+<path d="M230 425H800q60 4 100 60t90 50h210v25H230z" fill="#a6756a"/><path d="M230 425H800q60 4 100 60l-8 8q-40-52-92-56H230z" fill="#c4968a"/>
+${stone(8,66,150,'#e2bda6','#8e4a44')+stone(76,80,196,'#f0d8c0','#6b4a55')+stone(158,62,124,'#d49a80','#8e4a44')}
+<path d="M0 302H236V560H0z" fill="#8c7a78"/><path d="M0 302H236v12H0z" fill="#c9b5aa"/><path d="M214 314h22V560h-22z" fill="#6a5a5c"/>${[345,378,411,444].map((y,i)=>`<path d="M0 ${y}H214M${50+i%2*40} ${y}v33M${140+i%2*40} ${y}v33" stroke="#75656a" stroke-width="2.5"/>`).join('')}
+<rect id="night" width="1200" height="560" fill="#0b2140"/><g id="lit" fill="#ffd98a"><g></g><g></g><g></g></g>
+${tag(300,474,'Street bed')+tag(286,186,'Homes slide on piles')+tag(600,250,'Lagoon wall')+tag(930,512,'Deep channel')}`;
+const lit=$('lit').children;document.querySelectorAll('#scene .w').forEach((e,i)=>{if(i%3){const c=e.cloneNode();c.removeAttribute('fill');lit[e.closest('#up')?1:e.closest('#ferry')?2:0].append(c)}});
+const stops=[[370,'High water'],[555,'Ebb'],[743,'Low water'],[950,'Flood'],[1290,'Evening']];
+$('btns').insertAdjacentHTML('beforeend',stops.map(s=>`<button data-t="${s[0]}">${s[1]}</button>`).join(''));
+function draw(){const t=+$('time').value,h=H(t),y=455-25*h,up=Math.min(0,y-405),wet=h>1.2,rise=H(t+5)>h,slack=Math.abs(H(t+5)-h)<.03;
+ const a=Math.sin((t-360)/720*Math.PI),n=Math.max(0,Math.min(.62,.22-a*1.3));
+ $('clock').textContent=String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+ $('up').setAttribute('transform',`translate(0 ${up})`);$('sea').setAttribute('transform',`translate(0 ${y})`);
+ $('ferry').setAttribute('transform',`translate(0 ${y-450})`);
+ const by=Math.min(419,y+2);$('boat').setAttribute('transform',`translate(800 ${by}) rotate(${by===419?-9:0})`);
+ $('gang').setAttribute('d',`M232 304L284 ${400+up}`);
+ $('ppl').style.opacity=wet?0:1;$('far').style.opacity=Math.max(0,Math.min(1,(h-.6)/2));
+ $('sun').setAttribute('cx',240+(t-360)/720*760);$('sun').setAttribute('cy',250-a*170);
+ $('night').style.opacity=n;$('lit').style.opacity=Math.min(1,n*2.2);lit[1].setAttribute('transform',`translate(0 ${up})`);lit[2].setAttribute('transform',`translate(0 ${y-450})`);
+ const d=(h-1.2).toFixed(1);
+ $('say').textContent=!wet?'The street is dry. Stalls trade on foot, children play on the bed and crews check the hulls until the bell calls everyone up.'
+ :slack&&h>4?`High water, ${d} m deep in the street. The turbines pause, and barges deliver straight to front doors.`
+ :h<2?`${d} m of water in the street and ${rise?'rising. The bell has rung, the bed is clear and the homes are about to lift.':'falling. The homes have settled and the first traders are waiting on the quay.'}`
+ :`${d} m of water in the street and ${rise?'rising. The homes are afloat, and turbines run as the lagoon fills.':'falling. The homes are riding down, and turbines run as the lagoon empties.'}`;
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.t-t)<8));
+ self.claude?.hot?.snapshot?.(()=>({t:+$('time').value}))}
+let run=0;const stop=()=>{cancelAnimationFrame(run);run=0;$('play').textContent='Play the day'};
+$('time').addEventListener('input',()=>{stop();draw()});
+$('btns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){stop();$('time').value=b.dataset.t;return draw()}
+ if(run)return stop();b.textContent='Pause';let v=+$('time').value,l=performance.now();const f=n=>{v=(v+(n-l)*.055)%1440;l=n;$('time').value=v;draw();run=requestAnimationFrame(f)};run=requestAnimationFrame(f)});
+const fit=()=>$('scene').setAttribute('viewBox',innerWidth<700?'190 130 640 430':'0 0 1200 560');addEventListener('resize',fit);fit();
+$('bars').innerHTML=[...Array(15)].map((_,d)=>{const r=4.85+1.65*Math.cos(2*Math.PI*d/14),e=22.66*r*r;return`<div class="${d>4&&d<10?'np ':''}${d%7?'m':''}" style="height:${e/957*86}%"><span>${Math.round(e/10)*10}</span></div>`}).join('');
+draw();const go=d=>{if(d?.t!=null){$('time').value=d.t;draw()}};self.claude?.hot?.ready?self.claude.hot.ready(go):go(self.claude?.hot?.data);
+}</script></body></html>
